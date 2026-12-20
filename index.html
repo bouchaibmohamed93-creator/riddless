@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة الألغاز</title>
+<meta name="claude:search" content="لعبة ألغاز عربية من 100 سؤال مقسمة إلى 5 مراحل، في كل مرحلة 20 سؤالاً وتزداد الصعوبة. تكتب إجابتك وتحصل على نقاط، مع تلميح وتخطٍّ. شبيهة بألعاب الحزازير والمسابقات الثقافية.">
+<style>
+:root{--bg:#faf9f5;--fg:#1f1e1d;--mut:#6b6a65;--card:#fff;--bd:#e3e0d8;--ac:#534AB7;--ok:#3B6D11;--no:#A32D2D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--fg:#f2f0ea;--mut:#a3a199;--card:#2b2a28;--bd:#3d3c39;--ac:#AFA9EC;--ok:#97C459;--no:#F09595}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--fg:#f2f0ea;--mut:#a3a199;--card:#2b2a28;--bd:#3d3c39;--ac:#AFA9EC;--ok:#97C459;--no:#F09595}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+main{max-width:480px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px}
+h1,h2{font-weight:500;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.mut{color:var(--mut);font-size:14px;margin:0}
+.q{font-size:20px;margin:16px 0}
+.big{font-size:40px;font-weight:500;margin:8px 0}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+.fb{min-height:26px;margin:8px 0;font-weight:500}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.row{display:flex;gap:8px}
+button{font:inherit;padding:12px 14px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;flex:1}
+button.pr{background:var(--ac);border-color:var(--ac);color:var(--bg);flex:2}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#534AB7"></head>
+<body>
+<main><div class="card" id="app"></div></main>
+<script>
+const D=`له أسنان ولا يعض|المشط
+شيء يكتب ولا يقرأ|القلم
+أخضر في الأرض وأسود في السوق وأحمر في البيت|الشاي
+له أربع عجلات ومقود|السيارة
+له عين ولا يبصر|الإبرة
+بيت بلا أبواب ولا نوافذ|البيضة
+كلما أخذت منه كبر|الحفرة
+يطير بلا جناح ويبكي بلا عين|السحاب|الغيمة
+ما الذي يوجد في وسط باريس|الراء|حرف الراء
+حيوان يحمل بيته على ظهره|السلحفاة|الحلزون
+كلما زاد نقص|العمر
+من هو ملك الغابة|الأسد
+له أربع أرجل ولا يمشي ونجلس عليه|الكرسي
+أبيض يذوب في الشاي|السكر
+يدور حول العالم وهو في مكانه|الطابع|طابع البريد
+يضيء الليل ويتغير شكله في السماء|القمر
+حيوان يقول مواء|القط
+حيوان مخطط بالأبيض والأسود يشبه الحصان|الحمار الوحشي|الزبرا
+فاكهة صفراء يحبها القرد|الموز
+تأتي بعد الليل وتضيء الدنيا|الشمس|الصباح|النهار
+إذا نطقت باسمه اختفى|الصمت
+يملكه الإنسان ويستعمله غيره أكثر منه|اسمه|الاسم|اسمك
+يتكلم بلا لسان ويسمع بلا أذن|الصدى
+له عنق ولا رأس له|الزجاجة|القارورة|الزجاج
+له وجه ويدان ولا رأس له|الساعة
+يصعد وينزل ولا يتحرك من مكانه|الدرج|السلم
+كلما جفف ابتل|المنشفة|الفوطة
+له مفاتيح كثيرة ولا يفتح بابا|البيانو|الكيبورد|لوحة المفاتيح
+حيوان يغير لونه ليختبئ|الحرباء
+طائر لا يطير ويعيش في القطب الجنوبي|البطريق
+يقع ولا ينكسر|الثلج|المطر|الليل
+حيوان له خرطوم طويل|الفيل
+يقطع المسافات ولا يتحرك|الطريق
+له أوراق وليس شجرة|الكتاب
+ما هو الحيوان المسمى سفينة الصحراء|الجمل
+يجري ولا يمشي|الماء|النهر
+إذا لمسته صاح|الجرس
+يعكس كل شيء ولا لون له|المرآة
+يرى كل شيء ولا يتكلم|العين
+يحمل الأثقال ويسير على الماء|السفينة
+يزداد كلما شاركته مع غيرك|العلم|المعرفة|الفرحة|السعادة
+مدن بلا بيوت وجبال بلا أشجار وبحار بلا ماء|الخريطة
+إذا أطعمته عاش وإذا سقيته مات|النار
+تكسره دون أن تلمسه|الوعد
+كلما طال عمره قصر|الشمعة
+يملأ الغرفة ولا يشغل حيزا|الضوء
+تشتريه لتأكل به ولا تأكله|الملعقة|الصحن|الطبق
+يتبعك أينما ذهبت ولا يمسك|الظل
+له أسنان ويقطع الخشب|المنشار
+نتنفسه ولا نراه|الهواء
+ما هو أقصر شهر في السنة|فبراير|شباط
+كم شهرا في السنة فيه 28 يوما|كلها|الكل|جميعها|12|اثنا عشر
+ما هو العضو الذي نتنفس به|الرئة|الرئتان
+ما هو الكوكب الأحمر|المريخ
+ما هو أكبر كوكب في المجموعة الشمسية|المشتري
+ما هو أكبر المحيطات|الهادئ|الهادي
+ما هو أطول حيوان في العالم|الزرافة
+معك 3 تفاحات وأخذت منها 2، فكم تفاحة معك|2|اثنان|اثنتان
+ما هو أسرع حيوان بري|الفهد
+ما هو الفصل الذي تتساقط فيه أوراق الأشجار|الخريف
+يمشي على أربع في الصباح وعلى اثنتين في الظهر وعلى ثلاث في المساء|الإنسان
+كلما زاد قلت الرؤية|الظلام|الضباب|الدخان
+له رأس ولا يفكر|الدبوس|المسمار|البصل
+ما هي أكبر مدينة عربية على نهر النيل|القاهرة
+ما هو الغاز الذي نحتاجه للتنفس|الأكسجين
+ما هو أصغر عدد أولي|2|اثنان
+كم يوما في السنة الكبيسة|366
+ما هي أكبر صحراء حارة في العالم|الصحراء الكبرى
+من هو مخترع المصباح الكهربائي|إديسون|توماس إديسون
+ما هي لغة سكان البرازيل|البرتغالية
+ما هو المعدن السائل في درجة حرارة الغرفة|الزئبق
+ما هو أطول نهر في العالم|النيل|الأمازون
+ما هو العضو الذي يضخ الدم|القلب
+ما هي أصغر قارة|أستراليا|أوقيانوسيا
+كم عدد كواكب المجموعة الشمسية|8|ثمانية
+ما هي عاصمة اليابان|طوكيو
+ما هو أطول عظم في جسم الإنسان|الفخذ|عظم الفخذ
+ما هو الثديي الوحيد الذي يطير|الخفاش
+ما هو أكبر حيوان في العالم|الحوت الأزرق|الحوت
+ما هي أكثر لغة أم انتشارا في العالم|الصينية|الماندرين
+جراح قال عن مريض: لا أستطيع إجراء العملية فهذا ابني، والأب توفي في الحادث. من الجراح|الأم|أمه
+كم مرة يمكنك طرح 5 من 25|مرة واحدة|مرة|1|واحدة
+رجل قال عن صورة: لا إخوة لي، لكن أبا هذا الرجل هو ابن أبي. من في الصورة|ابنه|ابني
+ما العدد الذي مجموعه مع نفسه يساوي حاصل ضربه في نفسه|2|اثنان
+ما العدد الذي إذا ضربته في أي عدد كان الناتج صفرا|صفر|الصفر|0
+دجاجة ونصف تبيض بيضة ونصفا في يوم ونصف. كم بيضة تبيضها 6 دجاجات في 6 أيام|24
+كم مرة يظهر الرقم 9 في الأعداد من 1 إلى 100|20|عشرون
+ما العدد التالي: 2 4 8 16|32
+ما العدد التالي: 1 1 2 3 5 8|13
+ما العدد التالي: 1 4 9 16|25
+ما العدد التالي: 3 6 12 24|48
+عمر الابن 10 سنوات وعمر أبيه ثلاثة أضعافه. كم مجموع عمريهما|40
+قطار سرعته 60 كم في الساعة. كم كيلومترا يقطع في 90 دقيقة|90
+كم ضلعا للشكل السداسي|6|ستة
+نسمعه ولا نراه ولا نمسكه|الصوت
+يولد كبيرا ويموت صغيرا|الشمعة|القلم الرصاص|الصابون|الممحاة
+يسير أمامك دائما ولا تراه|المستقبل
+ما نصف ثلث ربع العدد 240|10|عشرة
+ما العدد الذي ثلثه يساوي 7|21
+ما السؤال الذي لا يمكنك أن تجيب عنه بنعم أبدا|هل أنت نائم`.split("\n").map(l=>{const p=l.split("|");return{q:p[0],a:p.slice(1)}});
+const NM=["المبتدئ","الهاوي","المتوسط","المحترف","الأسطورة"],LV=["سهلة جدا","سهلة","متوسطة","صعبة","أسطورية"];
+const N=s=>s.replace(/[\u064B-\u065F\u0640]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase().split(" ").map(w=>w.replace(/^ال/,"")).join(" ");
+const ok=(v,a)=>{const x=N(v);return !!x&&a.some(t=>{const y=N(t);return /^\d+$/.test(y)?x===y:x===y||(y.length>=3&&x.includes(y))})};
+let i=0,sc=0,ss=0,done=false,intro=true;
+const $=id=>document.getElementById(id);
+function fb(t,c){const e=$("fb");e.textContent=t;e.className="fb "+(c||"")}
+function render(){
+const A=$("app");
+if(i>=100){A.innerHTML='<h1>انتهت اللعبة</h1><p class="big">'+sc+' / 100</p><p>'+(sc>=80?"أنت أسطورة الألغاز":sc>=50?"أداء رائع":"محاولة جيدة، جرّب مرة أخرى")+'</p><button class="pr" onclick="reset()">العب من جديد</button>';return}
+const s=Math.floor(i/20);
+if(intro){A.innerHTML=(i?'<p class="mut">أنهيت المرحلة '+s+'، ونتيجتك '+ss+' من 20</p>':'<h1>لعبة الألغاز</h1><p class="mut">100 لغز في 5 مراحل، وكل مرحلة أصعب من التي قبلها</p>')+'<h2 style="margin-top:20px">المرحلة '+(s+1)+': '+NM[s]+'</h2><p class="mut">الصعوبة: '+LV[s]+'</p><br><button class="pr" style="width:100%" onclick="go()">ابدأ المرحلة</button>';return}
+const q=D[i],k=i%20+1;
+A.innerHTML='<div class="top"><span>المرحلة '+(s+1)+' · '+LV[s]+'</span><span>النقاط '+sc+'</span></div><div class="bar"><i style="width:'+k*5+'%"></i></div><p class="mut">سؤال '+k+' من 20</p><p class="q">'+q.q+'؟</p><input id="in" autocomplete="off" placeholder="اكتب إجابتك"><p id="fb" class="fb"></p><div class="row"><button class="pr" id="b1" onclick="chk()">تحقق</button><button onclick="hnt()">تلميح</button><button onclick="skp()">تخطي</button></div>';
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter")chk()});
+$("in").focus()}
+function go(){intro=false;ss=0;done=false;render()}
+function chk(){
+if(done){nxt();return}
+const v=$("in").value;
+if(!v.trim()){fb("اكتب إجابة أولا","no");return}
+if(ok(v,D[i].a)){sc++;ss++;done=true;fb("إجابة صحيحة","ok");$("b1").textContent="التالي"}
+else fb("ليست صحيحة، حاول مرة أخرى","no")}
+function hnt(){if(done)return;const t=D[i].a[0].replace(/^ال/,"");fb("تلميح: تبدأ بحرف "+t[0]+" وعدد حروفها "+t.length)}
+function skp(){if(done){nxt();return}done=true;fb("الإجابة: "+D[i].a[0],"no");$("b1").textContent="التالي"}
+function nxt(){i++;done=false;if(i<100&&i%20===0)intro=true;render()}
+function reset(){i=0;sc=0;ss=0;intro=true;render()}
+render();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body>
+</html>
