@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ألغاز كراش</title>
+<meta name="claude:search" content="لعبة ألغاز عربية من خمس مراحل بصعوبة متزايدة. يختار اللاعب الإجابة الصحيحة من أربعة خيارات، وبعد كل مرحلة يعود إلى الشاشة الرئيسية مع رسالة تهنئة ونجوم. خلفية ملونة لامعة بأسلوب ألعاب الحلوى مع نجوم عائمة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:'Cairo',system-ui,sans-serif;color:#fff}
+body{background:linear-gradient(160deg,#ff5fa2 0%,#8e44ff 55%,#3b1fd6 100%);background-attachment:fixed;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.f{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.85;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:2.3rem;margin:8px 0 2px;text-align:center;text-shadow:0 4px 0 #b0207a,0 8px 14px rgba(0,0,0,.3)}
+.sub{text-align:center;margin:0 0 18px;font-weight:600;opacity:.95}
+.grid{display:grid;gap:12px}
+.stage{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;border-radius:22px;font:inherit;color:#fff;text-align:right;cursor:pointer;
+background:linear-gradient(180deg,#ffd23f,#ff9a1f);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 6px 0 #c76a00,0 12px 18px rgba(0,0,0,.25)}
+.stage:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 2px 0 #c76a00}
+.stage.lock{background:linear-gradient(180deg,#a99bd6,#7b6bb5);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 6px 0 #4d3f85;cursor:not-allowed}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.5rem;background:radial-gradient(circle at 35% 30%,#fff 0,#ff5fa2 45%,#d11a78 100%);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.info{flex:1}.info b{display:block;font-size:1.15rem}.info small{font-weight:600;opacity:.9}
+.st{font-size:1.3rem;letter-spacing:2px;white-space:nowrap}
+.card{background:rgba(255,255,255,.95);color:#3a1a6e;border-radius:26px;padding:22px 18px;margin:14px 0;box-shadow:0 8px 0 rgba(0,0,0,.15),0 14px 24px rgba(0,0,0,.25);font-weight:800;font-size:1.3rem;text-align:center;line-height:1.7}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe45e,#ff9a1f);transition:width .35s}
+.btn{border:0;border-radius:18px;font:inherit;font-weight:800;color:#fff;padding:12px 18px;cursor:pointer;background:linear-gradient(180deg,#4be3a1,#10b36a);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 5px 0 #0a7d49}
+.btn:active{transform:translateY(3px)}
+.btn.small{background:linear-gradient(180deg,#ff7aa8,#e0306f);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 4px 0 #a01a4c;padding:8px 14px}
+.opt{display:block;width:100%;margin:10px 0;font-size:1.1rem;background:linear-gradient(180deg,#5fb7ff,#2a6cf0);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 5px 0 #1a47b0}
+.opt.ok{background:linear-gradient(180deg,#5af59b,#11b45c);box-shadow:0 5px 0 #0a7d49;animation:pop .4s}
+.opt.no{background:linear-gradient(180deg,#ff7a7a,#e03030);box-shadow:0 5px 0 #a01a1a;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(30,0,70,.7);padding:20px}
+.modal.on{display:grid}
+.box{background:linear-gradient(180deg,#fff7c9,#ffd23f);color:#6a2b00;border-radius:30px;padding:28px 20px;text-align:center;max-width:380px;width:100%;box-shadow:0 10px 0 #c76a00,0 20px 40px rgba(0,0,0,.4);animation:pop .5s}
+.box h2{margin:0 0 6px;font-size:1.9rem}
+.big{font-size:3rem;letter-spacing:6px;margin:8px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+<section id="home">
+  <h1>ألغاز كراش</h1>
+  <p class="sub">أنهِ كل مرحلة لتفتح التي بعدها</p>
+  <div class="grid" id="stages"></div>
+</section>
+<section id="quiz" class="hide">
+  <div class="top"><button class="btn small" id="back">رجوع</button><div class="bar"><i id="pb"></i></div><b id="cnt"></b></div>
+  <div class="sub" id="stl" style="margin-top:12px"></div>
+  <div class="card" id="q"></div>
+  <div id="opts"></div>
+</section>
+</main>
+<div class="modal" id="m"><div class="box">
+  <div style="font-size:3rem">🎉</div>
+  <h2 id="mt"></h2>
+  <div class="big" id="ms"></div>
+  <p id="mx" style="font-weight:800;margin:0 0 16px"></p>
+  <button class="btn" id="mb">متابعة</button>
+</div></div>
+<script>
+// السؤال، الخيارات، رقم الإجابة الصحيحة (يبدأ من 0)
+var S=[
+[["ما الشيء الذي له أسنان ولا يعض؟",["المشط","الكلب","السمكة","الأسد"],0],["ما الذي يمشي بلا أرجل؟",["الكرسي","الوقت","الحجر","الباب"],1],["ما الشيء الذي كلما أخذت منه كبر؟",["البحر","الجبل","الحفرة","الكيس"],2],["له عين واحدة ولا يرى، ما هو؟",["الإبرة","الباب","الكتاب","القمر"],0]],
+[["ما الذي يكتب ولا يقرأ؟",["الكتاب","القلم","العين","الورقة"],1],["يسمع بلا أذن ويتكلم بلا لسان، ما هو؟",["الراديو","الهاتف","الصدى","الببغاء"],2],["ما الشيء الذي يرتفع ولا ينزل؟",["الطائرة","البالون","الدخان","العمر"],3],["بيت بلا أبواب ولا نوافذ، ما هو؟",["البيضة","الخيمة","الصندوق","الكهف"],0]],
+[["ما الذي تملكه ويستخدمه غيرك أكثر منك؟",["سيارتك","اسمك","هاتفك","مالك"],1],["أخف من الريشة ولا يحمله أقوى رجل أكثر من دقيقة، ما هو؟",["الغيمة","الريح","النَّفَس","الدخان"],2],["ما الشيء الذي ينكسر بمجرد ذكر اسمه؟",["الزجاج","البيض","الوعد","الصمت"],3],["أمام عينيك ولا تراه، ما هو؟",["المستقبل","الهواء","الظل","الزجاج"],0]],
+[["كلما جفّ ازداد بللاً، ما هو؟",["الإسفنجة","المنشفة","الصابون","الماء"],1],["له مفاتيح بلا أقفال ومساحة بلا غرف، تدخل ولا تخرج، ما هو؟",["البيانو","الخريطة","لوحة المفاتيح","الخزنة"],2],["يجري ولا يمشي وله فم ولا يتكلم وله سرير ولا ينام، ما هو؟",["السيارة","القطار","الساعة","النهر"],3],["ما الحرف الموجود في وسط كلمة باريس؟",["الراء","الألف","الياء","السين"],0]],
+[["لا يُرى ولا يُلمس لكنه ينكسر بسهولة، ما هو؟",["الهواء","الثقة","الظل","الصوت"],1],["عندك 3 تفاحات وأخذت منها 2، كم تفاحة معك؟",["1","3","2","5"],2],["يطير بلا جناح ويبكي بلا عين، ما هو؟",["السحاب","الطائرة","الريح","الدخان"],0],["رجل ينظر إلى صورة ويقول: لا إخوة لي، وأبو هذا الرجل هو ابن أبي. من في الصورة؟",["أبوه","هو نفسه","ابن أخيه","ابنه"],3]]
+];
+var P={stars:[0,0,0,0,0]},cur=0,qi=0,mist=0,busy=false;
+try{var sv=JSON.parse(localStorage.getItem('rc')||'null');if(sv&&sv.stars)P=sv}catch(e){}
+function save(){try{localStorage.setItem('rc',JSON.stringify(P))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function unlocked(n){return n===0||P.stars[n-1]>0}
+function home(){
+  $('quiz').classList.add('hide');$('home').classList.remove('hide');
+  var h='';
+  for(var n=0;n<S.length;n++){
+    var u=unlocked(n),s=P.stars[n]||0;
+    h+='<button class="stage'+(u?'':' lock')+'" data-n="'+n+'"><span class="num">'+(u?(n+1):'🔒')+'</span><span class="info"><b>المرحلة '+(n+1)+'</b><small>'+(u?'ابدأ التحدي':'أنهِ المرحلة السابقة')+'</small></span><span class="st">'+'⭐'.repeat(s)+'☆'.repeat(3-s)+'</span></button>';
+  }
+  $('stages').innerHTML=h;
+}
+$('stages').onclick=function(e){var b=e.target.closest('.stage');if(!b)return;var n=+b.dataset.n;if(unlocked(n))start(n)};
+function start(n){cur=n;qi=0;mist=0;busy=false;$('home').classList.add('hide');$('quiz').classList.remove('hide');$('stl').textContent='المرحلة '+(n+1);show()}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(){
+  var d=S[cur][qi];busy=false;
+  $('q').textContent=d[0];$('cnt').textContent=(qi+1)+'/'+S[cur].length;$('pb').style.width=(qi/S[cur].length*100)+'%';
+  var items=shuffle(d[1].map(function(t,i){return{t:t,c:i===d[2]}}));
+  $('opts').innerHTML='';
+  items.forEach(function(it){
+    var b=document.createElement('button');b.className='btn opt';b.textContent=it.t;
+    b.onclick=function(){
+      if(busy)return;busy=true;
+      if(it.c){b.classList.add('ok')}else{b.classList.add('no');mist++;
+        Array.prototype.forEach.call($('opts').children,function(x,k){if(items[k].c)x.classList.add('ok')})}
+      setTimeout(next,1100);
+    };
+    $('opts').appendChild(b);
+  });
+}
+function next(){qi++;if(qi<S[cur].length)show();else finish()}
+function finish(){
+  var s=mist<=1?3:mist<=3?2:1;
+  if(s>(P.stars[cur]||0))P.stars[cur]=s;save();home();
+  $('mt').textContent='تهانينا! تخطيت المرحلة '+(cur+1);
+  $('ms').textContent='⭐'.repeat(s)+'☆'.repeat(3-s);
+  $('mx').textContent=cur<S.length-1?'المرحلة '+(cur+2)+' مفتوحة الآن':'أنهيت جميع المراحل، أنت بطل الألغاز!';
+  $('m').classList.add('on');
+}
+$('mb').onclick=function(){$('m').classList.remove('on')};
+$('back').onclick=home;
+var em=['⭐','🍬','🍭','🌟','🍒','💎','🍓','✨'],bg=$('bg');
+for(var i=0;i<22;i++){var e=document.createElement('span');e.className='f';e.textContent=em[i%em.length];
+  e.style.left=Math.random()*100+'%';e.style.fontSize=(18+Math.random()*30)+'px';
+  e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';bg.appendChild(e)}
+home();
+</script>
+</body>
+</html>
